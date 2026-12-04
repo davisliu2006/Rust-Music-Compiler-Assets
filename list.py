@@ -81,11 +81,12 @@ def main() -> None:
         for i, (flac, midi) in enumerate(entries):
             size = flac.stat().st_size
             total += size
-            gap = ""
-            if i > 0:
-                prev_midi = entries[i - 1][1]
-                if midi is not None and prev_midi is not None:
-                    gap = f"+{midi - prev_midi} st"
+            if midi is None:
+                gap = "inv"
+            elif i > 0 and entries[i-1][1] is not None:
+                gap = f"+{midi - entries[i-1][1]} st"
+            else:
+                gap = ""
             print(f"  {flac.name:15} {format_size(size):>10}  {gap:>8}")
         print(f"  {'TOTAL':15} {format_size(total):>10}")
 
